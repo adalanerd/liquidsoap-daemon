@@ -100,10 +100,6 @@ mkdir -p "${log_dir}"
 mkdir -p "${script_dir}"
 
 cat <<EOS > "${run_script}"
-#!${liquidsoap_binary}
-
-set("log.file",true)
-set("log.file.path","${log_dir}/${script_name}-run.log")
 EOS
 
 if [ "${init_type}" != "launchd" ]; then

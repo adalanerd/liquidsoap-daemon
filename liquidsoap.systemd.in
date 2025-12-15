@@ -4,7 +4,7 @@ After=network.target
 Documentation=http://liquidsoap.fm/
 
 [Service]
-Type=forking
+Type=simple
 User=@user@
 PIDFile=@pid_file@
 WorkingDirectory=@base_dir@
