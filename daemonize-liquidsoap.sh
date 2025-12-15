@@ -99,11 +99,12 @@ mkdir -p "${pid_dir}"
 mkdir -p "${log_dir}"
 mkdir -p "${script_dir}"
 
-cat <<EOS > "${run_script}"
-EOS
-
 if [ "${init_type}" != "launchd" ]; then
     cat <<EOS >> "${run_script}"
+#!${liquidsoap_binary}
+
+set("log.file",true)
+set("log.file.path","${log_dir}/${script_name}-run.log")
 settings.init.daemon.set(true)
 settings.init.daemon.change_user.set(true)
 settings.init.daemon.change_user.group.set("${USER}")
@@ -112,9 +113,9 @@ settings.init.daemon.pidfile.set(true)
 settings.init.daemon.pidfile.path.set("${pid_dir}/${script_name}-run.pid")
 settings.init.daemon.pidfile.perms.set(0o640)
 EOS
+echo "%include \"${main_script}\"" >> "${run_script}"
 fi
 
-echo "%include \"${main_script}\"" >> "${run_script}"
 
 if [ ! -f ${main_script} ]; then
   echo "Creating dummy file"

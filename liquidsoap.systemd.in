@@ -6,11 +6,9 @@ Documentation=http://liquidsoap.fm/
 [Service]
 Type=simple
 User=@user@
-PIDFile=@pid_file@
 WorkingDirectory=@base_dir@
 ExecStart=@liquidsoap_binary@ @run_script@
 Restart=always
 
 [Install]
 WantedBy=multi-user.target
-Alias=@script_name@-liquidsoap.service
